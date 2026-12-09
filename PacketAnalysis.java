@@ -1,3 +1,9 @@
+//create Packets.csv
+//paste -
+//Protocols,Source,Destination
+//eth:ip:tcp,192.168.1.1,192.168.1.2
+//eth:ip:udp,192.168.1.2,192.168.1.3
+
 import java.util.*;
 import java.nio.file.*;
 
