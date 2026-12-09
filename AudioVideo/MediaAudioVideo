@@ -1,0 +1,62 @@
+import java.net.*;
+import java.io.*;
+import java.util.*;
+
+class MediaAudioVideo {
+    public static void main(String[] args) throws Exception {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("1.Sender  2.Receiver");
+        int role = sc.nextInt();
+
+        if(role == 1) {
+            while(true) {
+                System.out.println("1.Audio  2.Video  3.Exit");
+                int ch = sc.nextInt();
+
+                switch(ch) {
+                    case 1:
+                        System.out.print("Enter audio filename: ");
+                        break;
+                    case 2:
+                        System.out.print("Enter video filename: ");
+                        break;
+                    case 3: return;
+                    default: continue;
+                }
+
+                String name = sc.next();
+
+                Socket s = new Socket("localhost",5000);
+                DataOutputStream out =
+                    new DataOutputStream(s.getOutputStream());
+
+                out.writeUTF(name);
+                FileInputStream f = new FileInputStream(name);
+                f.transferTo(out);
+
+                f.close();
+                s.close();
+                System.out.println("File Sent");
+            }
+        }
+        else {
+            ServerSocket ss = new ServerSocket(5000);
+
+            while(true) {
+                Socket s = ss.accept();
+                DataInputStream in =
+                    new DataInputStream(s.getInputStream());
+
+                String name = in.readUTF();
+                FileOutputStream f =
+                    new FileOutputStream("received_"+name);
+
+                in.transferTo(f);
+                f.close();
+                s.close();
+                System.out.println("Received: "+name);
+            }
+        }
+    }
+}
