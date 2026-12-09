@@ -1,3 +1,6 @@
+//Terminal1-Enter own and receiver port:5000 5001
+//Terminal 2 -Enter own and receiver port:5001 5000
+
 import java.net.*;
 import java.util.*;
 
