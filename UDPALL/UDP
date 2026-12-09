@@ -1,0 +1,58 @@
+//hello.txt
+//song.mp3
+// video.mp4
+
+import java.net.*;
+import java.io.*;
+import java.util.*;
+
+class UDPall {
+    public static void main(String[] args) throws Exception {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("1. Sender  2. Receiver");
+        int ch = sc.nextInt();
+
+        byte[] b = new byte[1024];
+
+        if(ch == 1) {
+            DatagramSocket s = new DatagramSocket();
+
+            System.out.print("Enter receiver IP: ");
+            InetAddress ip = InetAddress.getByName(sc.next());
+
+            System.out.print("Enter filename: ");
+            FileInputStream f = new FileInputStream(sc.next());
+
+            int n;
+            while((n = f.read(b)) != -1) {
+                s.send(new DatagramPacket(b,n,ip,5000));
+            }
+
+            s.send(new DatagramPacket(b,0,ip,5000));
+
+            System.out.println("File sent!");
+            f.close();
+            s.close();
+        }
+        else {
+            DatagramSocket s = new DatagramSocket(5000);
+
+            System.out.print("Save filename: ");
+            FileOutputStream f = new FileOutputStream(sc.next());
+
+            while(true) {
+                DatagramPacket p = new DatagramPacket(b,b.length);
+                s.receive(p);
+
+                if(p.getLength() == 0) break;
+
+                f.write(b,0,p.getLength());
+            }
+
+            System.out.println("File received!");
+            f.close();
+            s.close();
+        }
+    }
+}
