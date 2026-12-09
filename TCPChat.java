@@ -1,3 +1,8 @@
+//- Terminal 1 → Server
+//- Terminal 2 → Client 1
+//- Terminal 3 → Client 2
+
+
 import java.net.*;
 import java.io.*;
 import java.util.*;
