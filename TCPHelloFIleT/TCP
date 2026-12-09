@@ -1,0 +1,63 @@
+import java.net.*;
+import java.io.*;
+import java.util.*;
+import java.nio.file.*;
+
+class TCP {
+    public static void main(String[] args) throws Exception {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("1.Client 2.Server");
+        int ch = sc.nextInt();
+
+        Socket s = ch == 1
+            ? new Socket("localhost", 8080)
+            : new ServerSocket(8080).accept();
+
+        DataInputStream in = new DataInputStream(s.getInputStream());
+        DataOutputStream out = new DataOutputStream(s.getOutputStream());
+
+        while(true) {
+            int c;
+
+            if(ch == 1) {
+                System.out.println("1.Hello 2.File 3.Exit");
+                c = sc.nextInt();
+                out.writeInt(c);
+            }
+            else
+                c = in.readInt();
+
+            if(c == 3) break;
+
+            switch(c) {
+                case 1:
+                    if(ch == 1) {
+                        out.writeUTF("Hello Server");
+                        System.out.println(in.readUTF());
+                    }
+                    else {
+                        System.out.println(in.readUTF());
+                        out.writeUTF("Hello Client");
+                    }
+                    break;
+
+                case 2:
+                    if(ch == 1) {
+                        byte[] b = Files.readAllBytes(Paths.get("input.txt"));
+                        out.writeInt(b.length);
+                        out.write(b);
+                        System.out.println("File Sent");
+                    }
+                    else {
+                        byte[] b = new byte[in.readInt()];
+                        in.readFully(b);
+                        Files.write(Paths.get("received.txt"), b);
+                        System.out.println("File Received");
+                    }
+                    break;
+            }
+        }
+        s.close();
+    }
+}
