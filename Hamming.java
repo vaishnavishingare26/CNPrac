@@ -46,13 +46,13 @@ class Hamming {
             for(int i=1; i<=11; i++)
                 h[i] = in.nextInt();
 
-            show(msg:"Original Data:  ");
+            show("Original Data:  ");
 
             System.out.print("Enter error position: ");
             int e = sc.nextInt();
             if(e!=0) h[e] ^= 1;
 
-            show(msg:"Wrong Data:     ");
+            show("Wrong Data:     ");
 
             int error = 0;
             for(int i=1; i<=11; i++)
@@ -61,7 +61,7 @@ class Hamming {
             System.out.println("Error Position: "+error);
             if(error!=0) h[error] ^= 1;
 
-            show(msg:"Corrected Data: ");
+            show("Corrected Data: ");
         }
         s.close();
     }
