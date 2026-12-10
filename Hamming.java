@@ -52,7 +52,7 @@ class Hamming {
             int e = sc.nextInt();
             if(e!=0) h[e] ^= 1;
 
-            show("Wrong Data:     ");
+            show(msg:"Wrong Data:     ");
 
             int error = 0;
             for(int i=1; i<=11; i++)
