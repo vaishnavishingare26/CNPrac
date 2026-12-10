@@ -46,7 +46,7 @@ class Hamming {
             for(int i=1; i<=11; i++)
                 h[i] = in.nextInt();
 
-            show("Original Data:  ");
+            show(msg:"Original Data:  ");
 
             System.out.print("Enter error position: ");
             int e = sc.nextInt();
