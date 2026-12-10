@@ -1,19 +1,18 @@
+
 import java.net.*;
 import java.io.*;
 import java.util.*;
 
 class CRC {
-    static String crc(String d, String key) {
+    static String crc(String d, String k) {
         char[] a = d.toCharArray();
-        int k = key.length();
 
-        for(int i=0; i<=a.length-k; i++)
+        for(int i=0; i<=a.length-k.length(); i++)
             if(a[i]=='1')
-                for(int j=0; j<k; j++)
-                    a[i+j] = a[i+j]==key.charAt(j)
-                             ? '0' : '1';
+                for(int j=0; j<k.length(); j++)
+                    a[i+j] = (a[i+j]==k.charAt(j))?'0':'1';
 
-        return new String(a).substring(a.length-k+1);
+        return new String(a).substring(a.length-k.length()+1);
     }
 
     public static void main(String[] args) throws Exception {
@@ -29,41 +28,33 @@ class CRC {
         PrintWriter out = new PrintWriter(s.getOutputStream(),true);
 
         if(ch==1) {
-            System.out.println("Enter data:");
+            System.out.print("Enter data: ");
             String d = sc.next();
 
-            System.out.println("Enter generator:");
-            String key = sc.next();
+            System.out.print("Enter generator: ");
+            String k = sc.next();
 
-            String z = "0".repeat(key.length()-1);
-            String c = d + crc(d+z,key);
+            String c = d + crc(d+"0".repeat(k.length()-1),k);
 
             System.out.println("Encoded Data: "+c);
-            System.out.println("Introduce Error? 1.Yes 0.No");
+            System.out.print("Enter error 1.Yes 0.No: ");
 
             if(sc.nextInt()==1)
-                c = (c.charAt(0)=='1' ? "0" : "1")
-                     + c.substring(1);
+                c = (c.charAt(0)=='1'?"0":"1")+c.substring(1);
 
-            System.out.println("Sending Data: "+c);
-
-            out.println(key); // Generator send
-            out.println(c);   // Data send
+            out.println(k);
+            out.println(c);
 
         } else {
-            String key = in.next(); // Generator receive
-            String d = in.next();   // Data receive
+            String k = in.next();
+            String d = in.next();
 
-            System.out.println("Generator: "+key);
+            String r = crc(d,k);
             System.out.println("Received Data: "+d);
-
-            String r = crc(d,key);
             System.out.println("Remainder: "+r);
 
-            if(r.equals("0".repeat(key.length()-1)))
-                System.out.println("No Error");
-            else
-                System.out.println("Error Detected");
+            System.out.println(r.equals("0".repeat(k.length()-1))
+                    ?"No Error":"Error Detected");
         }
         s.close();
     }
