@@ -61,7 +61,7 @@ class Hamming {
             System.out.println("Error Position: "+error);
             if(error!=0) h[error] ^= 1;
 
-            show("Corrected Data: ");
+            show(msg:"Corrected Data: ");
         }
         s.close();
     }
